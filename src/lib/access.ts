@@ -3,6 +3,7 @@ import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 const COOKIE_PAYLOAD = "letter-access-v1";
+const SECRET_CODE = "2709";
 
 function getCookieSecret() {
   const secret = process.env.COOKIE_SECRET;
@@ -15,14 +16,8 @@ function getCookieSecret() {
 }
 
 export function isSecretCodeCorrect(submittedCode: string) {
-  const secretCode = process.env.SECRET_CODE;
-
-  if (!secretCode) {
-    throw new Error("SECRET_CODE must be configured.");
-  }
-
   const submittedDigest = createHash("sha256").update(submittedCode).digest();
-  const expectedDigest = createHash("sha256").update(secretCode).digest();
+  const expectedDigest = createHash("sha256").update(SECRET_CODE).digest();
 
   return timingSafeEqual(submittedDigest, expectedDigest);
 }

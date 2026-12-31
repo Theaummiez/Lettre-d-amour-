@@ -11,7 +11,7 @@ npm install
 cp .env.example .env.local
 ```
 
-Modifiez `.env.local` en définissant les valeurs de `SECRET_CODE` et `COOKIE_SECRET`. Démarrez ensuite le serveur local :
+Modifiez `.env.local` pour définir `COOKIE_SECRET` avec une clé aléatoire d’au moins 32 caractères. Le code d’accès `2709` est défini côté serveur. Démarrez ensuite le serveur local :
 
 ```bash
 npm run dev
@@ -28,7 +28,6 @@ npm start
 
 | Variable | Description |
 | --- | --- |
-| `SECRET_CODE` | Code à saisir pour ouvrir la lettre. Il n’est utilisé que côté serveur. |
 | `COOKIE_SECRET` | Clé aléatoire d’au moins 32 caractères, utilisée pour signer le cookie de session. |
 
 Générez une clé avec `openssl rand -base64 32`. Le cookie est `httpOnly`, `sameSite=lax`, signé avec HMAC et limité à la session du navigateur. Il est marqué `secure` en production. Une réponse à un code incorrect est retardée de 500 ms. Ne commitez jamais `.env.local` ni aucune valeur secrète.
@@ -50,12 +49,12 @@ Remplacez l’URL par celle de votre dépôt privé. Le fichier `.env.example` e
 ## Déploiement sur Vercel
 
 1. Importez le dépôt privé depuis le tableau de bord Vercel et autorisez l’accès à ce dépôt.
-2. Dans **Settings → Environment Variables**, ajoutez `SECRET_CODE` et `COOKIE_SECRET` pour les environnements souhaités.
+2. Dans **Settings → Environment Variables**, ajoutez `COOKIE_SECRET` (au moins 32 caractères) pour les environnements souhaités.
 3. Lancez le déploiement. Vercel détecte Next.js et utilise `npm run build`.
 4. Après toute modification des variables, redéployez pour qu’elles soient prises en compte.
 
 ## Modifier le code ou la lettre
 
-- Modifiez le code d’accès avec la variable `SECRET_CODE` dans `.env.local` en local ou dans Vercel en production.
+- Le code d’accès est `2709`. Pour le changer, modifiez la constante `SECRET_CODE` dans `src/lib/access.ts`, puis redéployez.
 - Le texte se trouve dans `src/lib/letter.ts`, un module `server-only`. Chaque entrée du tableau correspond à un paragraphe ; conservez les caractères et la ponctuation voulus.
 - Les pages et styles sont dans `src/app/` : `page.tsx` et `page.module.css` pour la saisie, `lettre/page.tsx` et `lettre/page.module.css` pour la lettre.
