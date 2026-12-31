@@ -1,0 +1,87 @@
+.scene {
+  display: grid;
+  min-height: 100svh;
+  padding: clamp(1rem, 4vw, 3rem);
+  place-items: center;
+  background: #002fa7;
+}
+
+.paper {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 45rem);
+  min-height: min(90svh, 70rem);
+  padding: clamp(2rem, 8vw, 5.5rem);
+  overflow: hidden;
+  background: #f5f1e8;
+  box-shadow: 0 1.2rem 3.5rem rgb(0 0 0 / 24%), 0 0.2rem 0.7rem rgb(0 0 0 / 12%);
+  color: #111;
+  animation: appear 900ms ease-out both;
+}
+
+.paper::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+  content: "";
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.year {
+  margin: 0 0 clamp(2.5rem, 7vw, 4.5rem);
+  color: #002fa7;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-align: right;
+}
+
+.letter {
+  font-size: clamp(1.05rem, 2.4vw, 1.2rem);
+  line-height: 1.75;
+  text-align: justify;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.letter p {
+  margin: 0 0 1.15em;
+}
+
+.letter .signature {
+  margin-top: 2.5rem;
+  text-align: right;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 36rem) {
+  .scene {
+    padding: 0.65rem;
+  }
+
+  .paper {
+    min-height: calc(100svh - 1.3rem);
+    padding: 2.25rem 1.5rem;
+  }
+
+  .letter {
+    font-size: 1.05rem;
+    line-height: 1.72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper {
+    animation: none;
+  }
+}

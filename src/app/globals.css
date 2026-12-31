@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  background: #002fa7;
+  color: #f5f1e8;
+  font-family: "Times New Roman", Times, var(--font-tinos), serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100svh;
+}
+
+button,
+input {
+  font: inherit;
+}
